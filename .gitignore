@@ -1,0 +1,9 @@
+
+# Node
+node_modules/
+*.log
+# Python
+__pycache__/
+*.pyc
+# OS
+.DS_Store

@@ -1,0 +1,35 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-svc
+  namespace: resilience-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: payment-svc }
+  template:
+    metadata:
+      labels: { app: payment-svc, tier: critical, biz: payments }
+    spec:
+      containers:
+        - name: payment-svc
+          image: payment-svc:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 8080 }]
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment-svc
+  namespace: resilience-demo
+spec:
+  selector: { app: payment-svc }
+  ports: [{ name: http, port: 80, targetPort: 8080 }]

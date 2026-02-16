@@ -1,0 +1,1 @@
+No demo-run script included as requested. Use the services and manifests in /deploy to run locally or on OpenShift.
