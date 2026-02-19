@@ -1,3 +1,7 @@
+// IMPORTANT: Instana must be imported FIRST, before any other modules
+import '../shared/instana-instrumentation.js'
+import { annotate, trackBusinessMetric, trackOperation, setError } from '../shared/instana-instrumentation.js'
+
 import express from 'express'
 import cors from 'cors'
 import { v4 as uuidv4 } from 'uuid'

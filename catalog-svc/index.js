@@ -1,3 +1,7 @@
+// IMPORTANT: Instana must be imported FIRST, before any other modules
+import '../shared/instana-instrumentation.js'
+import { annotate, trackBusinessMetric, trackOperation, setError } from '../shared/instana-instrumentation.js'
+
 import express from 'express'
 import cors from 'cors'
 import { v4 as uuidv4 } from 'uuid'
@@ -217,6 +221,8 @@ app.get('/metrics', async (req, res) => {
 
 // Get all products
 app.get('/api/v1/products', (req, res) => {
+  const operation = trackOperation('catalog.list', { correlationId: req.correlationId })
+  
   logger.info('Fetching product catalog', {
     correlationId: req.correlationId
   })
@@ -226,11 +232,18 @@ app.get('/api/v1/products', (req, res) => {
     
     productViewsTotal.inc()
     
+    // Track business metrics
+    annotate('catalog.product_count', productList.length)
+    trackBusinessMetric('catalog.view', productList.length, {
+      correlationId: req.correlationId
+    })
+    
     logger.info('Product catalog fetched successfully', {
       correlationId: req.correlationId,
       productCount: productList.length
     })
     
+    operation.end(true, { productCount: productList.length })
     res.json(productList)
   } catch (error) {
     logger.error('Failed to fetch product catalog', {
@@ -238,6 +251,9 @@ app.get('/api/v1/products', (req, res) => {
       error: error.message,
       stack: error.stack
     })
+    
+    setError(error)
+    operation.end(false, { error: error.message })
     
     res.status(500).json({
       error: 'CATALOG_ERROR',

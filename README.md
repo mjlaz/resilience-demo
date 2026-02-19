@@ -7,6 +7,8 @@ A comprehensive demonstration application showcasing **Instana + Turbonomic + Co
 
 **Want to see it in action?** Run the interactive shop: [`docs/guides/LOCAL-DEMO-GUIDE.md`](docs/guides/LOCAL-DEMO-GUIDE.md)
 
+**Ready for IBM Observability?** Setup & testing: [`IBM-OBSERVABILITY-SETUP.md`](IBM-OBSERVABILITY-SETUP.md) ⭐⭐⭐
+
 **Looking for specific documentation?** See: [`DOCUMENTATION-INDEX.md`](DOCUMENTATION-INDEX.md)
 
 ---

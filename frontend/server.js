@@ -1,3 +1,7 @@
+// IMPORTANT: Instana must be imported FIRST, before any other modules
+import '../shared/instana-instrumentation.js'
+import { annotate, trackBusinessMetric, trackOperation, setError } from '../shared/instana-instrumentation.js'
+
 import express from 'express'
 import fetch from 'node-fetch'
 import CircuitBreaker from 'opossum'
