@@ -4,7 +4,7 @@ import CircuitBreaker from 'opossum'
 import retry from 'async-retry'
 import winston from 'winston'
 import promClient from 'prom-client'
-import { randomUUID } from 'uuid'
+import { randomUUID } from 'crypto'
 
 const app = express()
 app.use(express.json())

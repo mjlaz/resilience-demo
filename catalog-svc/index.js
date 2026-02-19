@@ -1,6 +1,6 @@
 import express from 'express'
 import cors from 'cors'
-import { randomUUID } from 'uuid'
+import { v4 as uuidv4 } from 'uuid'
 import winston from 'winston'
 import promClient from 'prom-client'
 
@@ -33,7 +33,7 @@ const logger = winston.createLogger({
 app.use((req, res, next) => {
   const correlationId = req.headers['x-correlation-id'] || 
                         req.headers['x-request-id'] || 
-                        randomUUID()
+                        uuidv4()
   req.correlationId = correlationId
   res.setHeader('x-correlation-id', correlationId)
   next()

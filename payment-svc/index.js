@@ -1,6 +1,6 @@
 import express from 'express'
 import cors from 'cors'
-import { randomUUID } from 'uuid'
+import { v4 as uuidv4 } from 'uuid'
 import winston from 'winston'
 import promClient from 'prom-client'
 
@@ -31,9 +31,9 @@ const logger = winston.createLogger({
 
 // Correlation ID middleware
 app.use((req, res, next) => {
-  const correlationId = req.headers['x-correlation-id'] || 
-                        req.headers['x-request-id'] || 
-                        randomUUID()
+  const correlationId = req.headers['x-correlation-id'] ||
+                        req.headers['x-request-id'] ||
+                        uuidv4()
   req.correlationId = correlationId
   res.setHeader('x-correlation-id', correlationId)
   next()
@@ -240,7 +240,7 @@ app.post('/api/v1/payments/authorize', async (req, res) => {
     }
     
     // Successful authorization
-    const authId = randomUUID()
+    const authId = uuidv4()
     
     logger.info('Payment authorized successfully', {
       correlationId: req.correlationId,
