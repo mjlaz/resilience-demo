@@ -1,0 +1,1 @@
+- **Structured Logging**: JSON logs with correlation IDs

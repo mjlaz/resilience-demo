@@ -84,6 +84,7 @@ curl -X POST http://$FRONTEND_URL/checkout \
 ## 📚 Documentation
 
 ### 🎭 For Demo Presenters (START HERE)
+- **[Local Demo Guide](docs/LOCAL-DEMO-GUIDE.md)** ⭐⭐⭐ - **NEW!** Interactive shop with full UI - Best for demos!
 - **[Demo Setup Guide](docs/demo-setup-guide.md)** ⭐ - Quick setup, demo scenarios, and presentation tips
 - **[Testing Guide](docs/testing-guide.md)** - Load testing, chaos testing, and validation
 

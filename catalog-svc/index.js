@@ -144,11 +144,11 @@ app.use((req, res, next) => {
 // PRODUCT CATALOG
 // ============================================================================
 const products = new Map([
-  ['p-1001', { id: 'p-1001', name: 'Sneaker', price: 99.95, inventory: 150, category: 'footwear' }],
-  ['p-1002', { id: 'p-1002', name: 'Backpack', price: 59.90, inventory: 80, category: 'accessories' }],
-  ['p-1003', { id: 'p-1003', name: 'T-Shirt', price: 29.99, inventory: 200, category: 'clothing' }],
-  ['p-1004', { id: 'p-1004', name: 'Jeans', price: 79.95, inventory: 120, category: 'clothing' }],
-  ['p-1005', { id: 'p-1005', name: 'Watch', price: 199.99, inventory: 45, category: 'accessories' }]
+  ['p-1001', { id: 'p-1001', name: 'Sneaker', price: 99.95, inventory: 150, category: 'footwear', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop' }],
+  ['p-1002', { id: 'p-1002', name: 'Backpack', price: 59.90, inventory: 80, category: 'accessories', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop' }],
+  ['p-1003', { id: 'p-1003', name: 'T-Shirt', price: 29.99, inventory: 200, category: 'clothing', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop' }],
+  ['p-1004', { id: 'p-1004', name: 'Jeans', price: 79.95, inventory: 120, category: 'clothing', image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=400&fit=crop' }],
+  ['p-1005', { id: 'p-1005', name: 'Watch', price: 199.99, inventory: 45, category: 'accessories', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop' }]
 ])
 
 // Update metrics on startup
