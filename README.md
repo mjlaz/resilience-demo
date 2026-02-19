@@ -1,6 +1,16 @@
 # Resilience Demo - E-Commerce Microservices
 
 A comprehensive demonstration application showcasing **Instana + Turbonomic + Concert** capabilities on OpenShift through a microservices-based e-commerce platform.
+## 🚀 Quick Start
+
+**New to this project?** Start here: [`docs/START-HERE.md`](docs/START-HERE.md)
+
+**Want to see it in action?** Run the interactive shop: [`docs/guides/LOCAL-DEMO-GUIDE.md`](docs/guides/LOCAL-DEMO-GUIDE.md)
+
+**Looking for specific documentation?** See: [`DOCUMENTATION-INDEX.md`](DOCUMENTATION-INDEX.md)
+
+---
+
 
 ## 🎯 Purpose
 
