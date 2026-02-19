@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  instana-agent:
+    image: icr.io/instana/agent:latest
+    container_name: instana-agent
+    privileged: true
+    pid: host
+    network_mode: host
+    volumes:
+      - /var/run:/var/run
+      - /run:/run
+      - /dev:/dev:ro
+      - /sys:/sys:ro
+      - /var/log:/var/log:ro
+    environment:
+      - INSTANA_AGENT_KEY=${INSTANA_AGENT_KEY}
+      - INSTANA_AGENT_ENDPOINT=${INSTANA_AGENT_ENDPOINT}
+      - INSTANA_AGENT_ENDPOINT_PORT=443
+      - INSTANA_AGENT_ZONE=resilience-demo-local
+      - INSTANA_AGENT_TAGS=env=development,project=resilience-demo
+    restart: unless-stopped
+
+# Made with Bob

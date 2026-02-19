@@ -1,13 +1,57 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ShoppingCart, Package, CreditCard, CheckCircle, Trash2, Plus, Minus, Loader, AlertCircle } from 'lucide-react'
 import axios from 'axios'
 import toast from 'react-hot-toast'
 
-const API_BASE = 'http://localhost:8080'
-const CATALOG_URL = 'http://localhost:8084'
-const CART_URL = 'http://localhost:8082'
+// Configuration constants
+const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8080'
+const CATALOG_URL = import.meta.env.VITE_CATALOG_URL || 'http://localhost:8084'
+const CART_URL = import.meta.env.VITE_CART_URL || 'http://localhost:8082'
 
+const TIMEOUTS = {
+  CATALOG_FETCH: 5000,
+  CHECKOUT: 10000,
+  CART_SYNC: 3000
+}
+
+const Z_INDEX = {
+  CART_BUTTON: 50,
+  OVERLAY: 90,
+  MODAL: 100
+}
+
+const ERROR_MESSAGES = {
+  NETWORK: 'Network error. Please check your connection.',
+  TIMEOUT: 'Request timed out. Please try again.',
+  SERVER: 'Server error. Please try again later.',
+  VALIDATION: 'Invalid data. Please check your input.',
+  INSUFFICIENT_INVENTORY: 'Insufficient inventory available.',
+  CART_EMPTY: 'Your cart is empty!',
+  CHECKOUT_FAILED: 'Checkout failed. Please try again.'
+}
+
+/**
+ * Shop Component
+ * 
+ * Main e-commerce shop interface with cart management and checkout functionality.
+ * 
+ * State Management:
+ * - products: List of available products from catalog service
+ * - cart: Local cart state with optimistic updates
+ * - loading: Product loading state
+ * - checkingOut: Checkout process state
+ * - orderComplete: Order completion state
+ * - orderDetails: Completed order information
+ * - showCart: Cart sidebar visibility
+ * 
+ * Key Features:
+ * - Optimistic cart updates with background sync
+ * - Inventory validation before adding to cart
+ * - Debounced add-to-cart to prevent race conditions
+ * - Comprehensive error handling with specific messages
+ * - Memoized calculations for performance
+ */
 function Shop() {
   const [products, setProducts] = useState([])
   const [cart, setCart] = useState([])
@@ -16,17 +60,22 @@ function Shop() {
   const [orderComplete, setOrderComplete] = useState(false)
   const [orderDetails, setOrderDetails] = useState(null)
   const [showCart, setShowCart] = useState(false)
+  
+  // Ref to track pending add-to-cart operations
+  const addToCartPending = useRef(false)
 
   useEffect(() => {
     fetchProducts()
   }, [])
 
+  /**
+   * Fetch products from catalog service with fallback
+   */
   const fetchProducts = async () => {
     try {
       setLoading(true)
-      // Fetch directly from catalog service
       const response = await axios.get(`${CATALOG_URL}/api/v1/products`, {
-        timeout: 5000,
+        timeout: TIMEOUTS.CATALOG_FETCH,
         headers: {
           'x-correlation-id': `shop-${Date.now()}`
         }
@@ -36,7 +85,10 @@ function Shop() {
       setLoading(false)
       toast.success('Products loaded successfully!')
     } catch (error) {
-      console.error('Error fetching products:', error)
+      const errorMessage = getErrorMessage(error)
+      if (import.meta.env.DEV) {
+        console.warn('Error fetching products:', errorMessage)
+      }
       toast.error('Failed to load products from catalog service')
       setLoading(false)
       
@@ -51,11 +103,79 @@ function Shop() {
     }
   }
 
-  const addToCart = async (product) => {
+  /**
+   * Get user-friendly error message based on error type
+   */
+  const getErrorMessage = (error) => {
+    if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+      return ERROR_MESSAGES.TIMEOUT
+    }
+    if (!error.response) {
+      return ERROR_MESSAGES.NETWORK
+    }
+    if (error.response.status >= 500) {
+      return ERROR_MESSAGES.SERVER
+    }
+    if (error.response.status >= 400) {
+      return error.response.data?.message || ERROR_MESSAGES.VALIDATION
+    }
+    return error.message || ERROR_MESSAGES.SERVER
+  }
+
+  /**
+   * Sync cart with backend service
+   */
+  const syncCartWithBackend = async (product, quantity = 1) => {
     try {
-      // Add to local cart state immediately for better UX
-      const existingItem = cart.find(item => item.id === product.id)
+      const cartId = localStorage.getItem('cartId') || `cart-${Date.now()}`
+      localStorage.setItem('cartId', cartId)
       
+      await axios.post(`${CART_URL}/api/v1/carts/${cartId}/items`, {
+        productId: product.id,
+        qty: quantity,
+        price: product.price
+      }, {
+        timeout: TIMEOUTS.CART_SYNC,
+        headers: {
+          'x-correlation-id': `add-to-cart-${Date.now()}`
+        }
+      })
+    } catch (error) {
+      if (import.meta.env.DEV) {
+        console.warn('Cart sync failed:', getErrorMessage(error))
+      }
+      // Show warning to user about sync failure
+      toast.error('Cart sync failed. Your cart is saved locally.', { duration: 2000 })
+    }
+  }
+
+  /**
+   * Add product to cart with inventory validation and debouncing
+   */
+  const addToCart = useCallback(async (product) => {
+    // Prevent rapid successive calls
+    if (addToCartPending.current) {
+      return
+    }
+
+    // Validate inventory
+    const existingItem = cart.find(item => item.id === product.id)
+    const currentQuantity = existingItem ? existingItem.quantity : 0
+    
+    if (product.inventory <= 0) {
+      toast.error('Product is out of stock')
+      return
+    }
+    
+    if (currentQuantity >= product.inventory) {
+      toast.error(ERROR_MESSAGES.INSUFFICIENT_INVENTORY)
+      return
+    }
+
+    addToCartPending.current = true
+
+    try {
+      // Optimistic update to local cart state
       if (existingItem) {
         setCart(cart.map(item =>
           item.id === product.id
@@ -69,71 +189,83 @@ function Shop() {
       }
 
       // Sync with cart microservice in background
-      const cartId = localStorage.getItem('cartId') || `cart-${Date.now()}`
-      localStorage.setItem('cartId', cartId)
-      
-      await axios.post(`${CART_URL}/api/v1/carts/${cartId}/items`, {
-        productId: product.id,
-        qty: 1,
-        price: product.price
-      }, {
-        headers: {
-          'x-correlation-id': `add-to-cart-${Date.now()}`
-        }
-      })
-    } catch (error) {
-      console.error('Error syncing cart with service:', error)
-      // Don't show error to user since local cart still works
+      await syncCartWithBackend(product, 1)
+    } finally {
+      // Reset pending flag after a short delay
+      setTimeout(() => {
+        addToCartPending.current = false
+      }, 300)
     }
-  }
+  }, [cart])
 
-  const removeFromCart = (productId) => {
+  /**
+   * Remove product from cart
+   */
+  const removeFromCart = useCallback((productId) => {
     const item = cart.find(item => item.id === productId)
     setCart(cart.filter(item => item.id !== productId))
-    toast.success(`${item.name} removed from cart`)
-  }
+    if (item) {
+      toast.success(`${item.name} removed from cart`)
+    }
+  }, [cart])
 
-  const updateQuantity = (productId, delta) => {
-    setCart(cart.map(item => {
+  /**
+   * Update product quantity in cart
+   */
+  const updateQuantity = useCallback((productId, delta) => {
+    setCart(prevCart => prevCart.map(item => {
       if (item.id === productId) {
         const newQuantity = item.quantity + delta
         if (newQuantity <= 0) {
           removeFromCart(productId)
           return item
         }
+        
+        // Check inventory limit
+        const product = products.find(p => p.id === productId)
+        if (product && newQuantity > product.inventory) {
+          toast.error(ERROR_MESSAGES.INSUFFICIENT_INVENTORY)
+          return item
+        }
+        
         return { ...item, quantity: newQuantity }
       }
       return item
     }).filter(item => item.quantity > 0))
-  }
+  }, [products, removeFromCart])
 
-  const calculateTotal = () => {
+  /**
+   * Calculate cart total with memoization
+   */
+  const cartTotal = useMemo(() => {
     return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
-  }
+  }, [cart])
 
+  /**
+   * Handle checkout process with comprehensive error handling
+   */
   const handleCheckout = async () => {
     if (cart.length === 0) {
-      toast.error('Your cart is empty!')
+      toast.error(ERROR_MESSAGES.CART_EMPTY)
       return
     }
 
     setCheckingOut(true)
     const cartId = `cart-${Date.now()}`
-    const total = calculateTotal()
 
     try {
       const response = await axios.post(`${API_BASE}/checkout`, {
         cartId,
-        amount: total,
+        amount: cartTotal,
         currency: 'USD'
       }, {
-        timeout: 10000
+        timeout: TIMEOUTS.CHECKOUT
       })
 
       setOrderDetails({
         orderId: response.data.order?.orderId || 'N/A',
         authId: response.data.auth?.authId || 'N/A',
-        amount: total,
+        amount: cartTotal,
         items: [...cart]
       })
       
@@ -142,22 +274,36 @@ function Shop() {
       setShowCart(false)
       toast.success('Order placed successfully!')
     } catch (error) {
-      console.error('Checkout error:', error)
+      const errorMessage = getErrorMessage(error)
+      
+      if (import.meta.env.DEV) {
+        console.warn('Checkout error:', errorMessage)
+      }
       
       if (error.response?.data?.error) {
         toast.error(`Checkout failed: ${error.response.data.message || error.response.data.error}`)
       } else {
-        toast.error('Checkout failed. Please try again.')
+        toast.error(errorMessage)
       }
     } finally {
       setCheckingOut(false)
     }
   }
 
-  const resetOrder = () => {
+  /**
+   * Reset order state
+   */
+  const resetOrder = useCallback(() => {
     setOrderComplete(false)
     setOrderDetails(null)
-  }
+  }, [])
+
+  /**
+   * Calculate total items in cart
+   */
+  const totalItems = useMemo(() => {
+    return cart.reduce((sum, item) => sum + item.quantity, 0)
+  }, [cart])
 
   return (
     <>
@@ -169,9 +315,10 @@ function Shop() {
           position: 'fixed',
           bottom: '2rem',
           right: '2rem',
-          zIndex: 50,
+          zIndex: Z_INDEX.CART_BUTTON,
           boxShadow: '0 10px 40px rgba(0, 0, 0, 0.3)'
         }}
+        aria-label="Shopping cart"
       >
         <ShoppingCart style={{ width: '1.25rem', height: '1.25rem' }} />
         <span>Cart</span>
@@ -187,7 +334,7 @@ function Shop() {
             alignItems: 'center',
             justifyContent: 'center'
           }}>
-            {cart.reduce((sum, item) => sum + item.quantity, 0)}
+            {totalItems}
           </span>
         )}
       </button>
@@ -209,7 +356,7 @@ function Shop() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              zIndex: 100,
+              zIndex: Z_INDEX.MODAL,
               padding: '1rem'
             }}
             onClick={resetOrder}
@@ -282,7 +429,7 @@ function Shop() {
                 right: 0,
                 bottom: 0,
                 backgroundColor: 'rgba(0, 0, 0, 0.5)',
-                zIndex: 90
+                zIndex: Z_INDEX.OVERLAY
               }}
               onClick={() => setShowCart(false)}
             />
@@ -300,7 +447,7 @@ function Shop() {
                 bottom: 0,
                 width: '100%',
                 maxWidth: '28rem',
-                zIndex: 100,
+                zIndex: Z_INDEX.MODAL,
                 display: 'flex',
                 flexDirection: 'column',
                 borderLeft: '1px solid var(--border-color)'
@@ -336,6 +483,7 @@ function Shop() {
                             className="btn btn-secondary"
                             style={{ padding: '0.5rem' }}
                             onClick={() => removeFromCart(item.id)}
+                            aria-label={`Remove ${item.name} from cart`}
                           >
                             <Trash2 style={{ width: '1rem', height: '1rem' }} />
                           </button>
@@ -347,6 +495,7 @@ function Shop() {
                               className="btn btn-secondary"
                               style={{ padding: '0.5rem', minWidth: '2rem' }}
                               onClick={() => updateQuantity(item.id, -1)}
+                              aria-label="Decrease quantity"
                             >
                               <Minus style={{ width: '1rem', height: '1rem' }} />
                             </button>
@@ -357,6 +506,7 @@ function Shop() {
                               className="btn btn-secondary"
                               style={{ padding: '0.5rem', minWidth: '2rem' }}
                               onClick={() => updateQuantity(item.id, 1)}
+                              aria-label="Increase quantity"
                             >
                               <Plus style={{ width: '1rem', height: '1rem' }} />
                             </button>
@@ -375,7 +525,7 @@ function Shop() {
                 <div style={{ padding: '1.5rem', borderTop: '1px solid var(--border-color)' }}>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-lg font-semibold">Total</span>
-                    <span className="text-2xl font-bold">${calculateTotal().toFixed(2)}</span>
+                    <span className="text-2xl font-bold">${cartTotal.toFixed(2)}</span>
                   </div>
                   
                   <button
