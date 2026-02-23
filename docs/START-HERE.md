@@ -1,4 +1,4 @@
-# 🚀 START HERE - Resilience Demo Project Guide
+# 🚀 START HERE - Resilience Demo Navigation Guide
 
 Welcome! This guide will help you navigate the project and know exactly what to do next.
 
@@ -10,56 +10,107 @@ Welcome! This guide will help you navigate the project and know exactly what to 
 
 ---
 
+## 🎯 Choose Your Path
+
+### 👨‍💻 I'm a Developer
+**Goal:** Set up and understand the codebase
+
+1. **Quick Start** → [`guides/QUICKSTART-ENHANCED.md`](guides/QUICKSTART-ENHANCED.md)
+2. **Run the App** → [`guides/LOCAL-DEMO-GUIDE.md`](guides/LOCAL-DEMO-GUIDE.md)
+3. **Review Fixes** → [`code-review/CODE-REVIEW-FIXES.md`](code-review/CODE-REVIEW-FIXES.md)
+4. **Test Changes** → [`code-review/NEXT-STEPS-GUIDE.md`](code-review/NEXT-STEPS-GUIDE.md)
+
+### 🎭 I'm Presenting a Demo
+**Goal:** Show the application in action
+
+1. **Run Demo** → [`guides/LOCAL-DEMO-GUIDE.md`](guides/LOCAL-DEMO-GUIDE.md) ⭐
+2. **Demo Scenarios** → [`guides/demo-setup-guide.md`](guides/demo-setup-guide.md)
+3. **Load Testing** → [`guides/testing-guide.md`](guides/testing-guide.md)
+
+### 🔧 I'm Setting Up Observability
+**Goal:** Integrate IBM monitoring tools
+
+1. **Overview** → [`ibm-observability/README.md`](ibm-observability/README.md)
+2. **Quick Setup** → [`ibm-observability/IBM-OBSERVABILITY-SETUP.md`](ibm-observability/IBM-OBSERVABILITY-SETUP.md)
+3. **Instana Phase 1** → [`ibm-observability/PHASE1-INSTANA-SETUP.md`](ibm-observability/PHASE1-INSTANA-SETUP.md)
+4. **Instana Agent** → [`../instana/README.md`](../instana/README.md)
+
+### 🚀 I'm Deploying to Production
+**Goal:** Deploy to Kubernetes/OpenShift
+
+1. **Deployment Guide** → [`guides/deployment-guide.md`](guides/deployment-guide.md)
+2. **Implementation Plan** → [`implementation-plan.md`](implementation-plan.md)
+3. **Testing Guide** → [`guides/testing-guide.md`](guides/testing-guide.md)
+
+### 📊 I'm a Manager/Stakeholder
+**Goal:** Understand project status and roadmap
+
+1. **Project Overview** → [`../README.md`](../README.md)
+2. **Implementation Plan** → [`implementation-plan.md`](implementation-plan.md)
+3. **IBM Observability Plan** → [`ibm-observability/IBM-OBSERVABILITY-PLAN.md`](ibm-observability/IBM-OBSERVABILITY-PLAN.md)
+4. **Release Notes** → [`GITHUB-RELEASE-NOTES.md`](GITHUB-RELEASE-NOTES.md)
+
+---
+
 ## 🗂️ Documentation Structure
 
 ```
 docs/
 ├── START-HERE.md                    ⭐ YOU ARE HERE
-├── README.md                        📖 Project overview
 │
-├── code-review/                     ✅ COMPLETED
-│   ├── CODE-REVIEW-FIXES.md        📝 All 12 fixes explained
-│   └── NEXT-STEPS-GUIDE.md         🎯 Immediate actions (15 min)
+├── code-review/                     ✅ Code Review (COMPLETED)
+│   ├── README.md                    📋 Overview
+│   ├── CODE-REVIEW-FIXES.md         📝 All 12 fixes explained
+│   └── NEXT-STEPS-GUIDE.md          🎯 Testing checklist
 │
-├── guides/                          📚 HOW-TO GUIDES
-│   ├── LOCAL-DEMO-GUIDE.md         🛍️ Interactive shop demo
-│   ├── QUICKSTART-ENHANCED.md      ⚡ Quick start guide
-│   ├── demo-setup-guide.md         🎭 Demo presentation guide
-│   ├── deployment-guide.md         🚀 Kubernetes deployment
-│   └── testing-guide.md            🧪 Load & chaos testing
+├── guides/                          📚 How-To Guides
+│   ├── README.md                    📋 Guides overview
+│   ├── LOCAL-DEMO-GUIDE.md          🛍️ Interactive shop demo ⭐
+│   ├── QUICKSTART-ENHANCED.md       ⚡ Quick developer setup
+│   ├── demo-setup-guide.md          🎭 Demo presentation
+│   ├── deployment-guide.md          🚀 Kubernetes deployment
+│   └── testing-guide.md             🧪 Load & chaos testing
 │
-├── ibm-observability/              🔄 NEXT STEPS
-│   ├── IBM-OBSERVABILITY-PLAN.md   📊 8-week master plan
-│   └── PHASE1-INSTANA-SETUP.md     🎯 Week 1-2 checklist
+├── ibm-observability/               🔄 IBM Integration (NEXT)
+│   ├── README.md                    📋 Integration overview
+│   ├── IBM-OBSERVABILITY-SETUP.md   ⚡ Quick setup guide
+│   ├── IBM-OBSERVABILITY-PLAN.md    📊 8-week master plan
+│   └── PHASE1-INSTANA-SETUP.md      🎯 Week 1-2 checklist
 │
-└── grafana-dashboards/             📈 Monitoring
-    └── resilience-demo-overview.json
+├── grafana-dashboards/              📈 Monitoring
+│   └── resilience-demo-overview.json
+│
+├── implementation-plan.md           📋 Complete roadmap
+├── IMPLEMENTATION-COMPLETE.md       ✅ Completed features
+├── GITHUB-RELEASE-NOTES.md          📦 Release information
+└── [other technical docs]
 ```
 
 ---
 
-## 🎯 What to Do Next
+## ⚡ Quick Actions
 
-### Option 1: Test the Fixes (15 minutes)
-**Recommended if you want to verify the code review fixes**
+### Run the Application (5 minutes)
+```bash
+# Start all services
+./scripts/start-local.sh
 
-1. Read [`docs/code-review/NEXT-STEPS-GUIDE.md`](code-review/NEXT-STEPS-GUIDE.md)
-2. Follow the testing steps
-3. Verify all fixes are working
+# Open shop
+open http://localhost:5173
 
-### Option 2: Start IBM Instana Integration (2 weeks)
-**Recommended if you're ready to add observability**
+# Check health
+curl http://localhost:8080/health
+```
 
-1. Read [`docs/ibm-observability/PHASE1-INSTANA-SETUP.md`](ibm-observability/PHASE1-INSTANA-SETUP.md)
-2. Sign up for Instana trial: https://www.instana.com/trial/
-3. Follow Week 1 checklist (Day 1-5)
+### Test the Fixes (15 minutes)
+1. Read [`code-review/NEXT-STEPS-GUIDE.md`](code-review/NEXT-STEPS-GUIDE.md)
+2. Follow the testing checklist
+3. Verify all services work correctly
 
-### Option 3: Run the Demo (5 minutes)
-**Recommended if you want to see the app in action**
-
-1. Read [`docs/guides/LOCAL-DEMO-GUIDE.md`](guides/LOCAL-DEMO-GUIDE.md)
-2. Start services: `./scripts/start-local.sh`
-3. Open http://localhost:5173
+### Setup Instana (10 minutes)
+1. Sign up: https://www.instana.com/trial/
+2. Read [`ibm-observability/IBM-OBSERVABILITY-SETUP.md`](ibm-observability/IBM-OBSERVABILITY-SETUP.md)
+3. Follow the quick setup steps
 
 ---
 
@@ -72,6 +123,8 @@ docs/
 - [x] Create comprehensive documentation
 - [x] Organize documentation structure
 
+**Details:** [`code-review/CODE-REVIEW-FIXES.md`](code-review/CODE-REVIEW-FIXES.md)
+
 ### 🔄 Phase 1: IBM Instana (NEXT - Weeks 1-2)
 - [ ] Sign up for Instana trial
 - [ ] Install Instana agent
@@ -79,7 +132,7 @@ docs/
 - [ ] Configure custom metrics
 - [ ] Set up dashboards and alerts
 
-**Start here:** [`docs/ibm-observability/PHASE1-INSTANA-SETUP.md`](ibm-observability/PHASE1-INSTANA-SETUP.md)
+**Start here:** [`ibm-observability/PHASE1-INSTANA-SETUP.md`](ibm-observability/PHASE1-INSTANA-SETUP.md)
 
 ### 📅 Phase 2: IBM Turbonomic (Weeks 3-5)
 - [ ] Install Turbonomic
@@ -93,79 +146,64 @@ docs/
 - [ ] Configure AIOps workflows
 - [ ] Enable intelligent automation
 
-**Full plan:** [`docs/ibm-observability/IBM-OBSERVABILITY-PLAN.md`](ibm-observability/IBM-OBSERVABILITY-PLAN.md)
+**Full plan:** [`ibm-observability/IBM-OBSERVABILITY-PLAN.md`](ibm-observability/IBM-OBSERVABILITY-PLAN.md)
 
 ---
 
 ## 🔍 Quick Reference
 
-### Code Review Findings
-| Category | Issues | Status |
-|----------|--------|--------|
-| Security | 3 | ✅ Fixed |
-| Functionality | 4 | ✅ Fixed |
-| Maintainability | 3 | ✅ Fixed |
-| Performance | 2 | ✅ Fixed |
+### Service URLs (Local)
+| Service | URL | Health |
+|---------|-----|--------|
+| Shop UI | http://localhost:5173 | - |
+| Dashboard | http://localhost:5173/dashboard | - |
+| Frontend API | http://localhost:8080 | /health |
+| Catalog | http://localhost:8084 | /health |
+| Cart | http://localhost:8082 | /health |
+| Payment | http://localhost:8081 | /health |
+| Order | http://localhost:8083 | /health |
+| Batch | http://localhost:8085 | /health |
 
-**Details:** [`docs/code-review/CODE-REVIEW-FIXES.md`](code-review/CODE-REVIEW-FIXES.md)
+### Common Commands
+```bash
+# Start services
+./scripts/start-local.sh
 
-### Key Files Changed
+# Stop services
+./scripts/stop-local.sh
+
+# Install dependencies
+./scripts/install-all.sh
+
+# Build Docker images
+./scripts/build-all.sh
+
+# Deploy to Kubernetes
+./scripts/deploy-demo.sh
+
+# View logs
+tail -f logs/*.log
+```
+
+### Key Files Changed (Code Review)
 - `frontend-ui/src/components/Shop.jsx` - Complete refactor (619 lines)
 - `catalog-svc/index.js` - Image validation added
 - `frontend-ui/.env.example` - Environment config template
-- `instana/` - Complete Instana setup (agent + utilities)
+- `instana/` - Complete Instana setup
 - `shared/instana-helper.js` - Custom instrumentation helper
-
-### Services Architecture
-```
-Frontend UI (React)     :5173  → Frontend BFF        :8080
-                                 ├─→ Catalog Service  :8084
-                                 ├─→ Cart Service     :8082
-                                 ├─→ Payment Service  :8081
-                                 ├─→ Order Service    :8083
-                                 └─→ Batch Service    :8085
-```
 
 ---
 
-## 🆘 Need Help?
+## 🆘 Troubleshooting
 
-### Common Questions
-
-**Q: Where do I start?**  
-A: Read this file, then choose Option 1, 2, or 3 above based on your goal.
-
-**Q: What were the code review issues?**  
-A: See [`docs/code-review/CODE-REVIEW-FIXES.md`](code-review/CODE-REVIEW-FIXES.md) for all 12 issues and fixes.
-
-**Q: How do I test the fixes?**  
-A: Follow [`docs/code-review/NEXT-STEPS-GUIDE.md`](code-review/NEXT-STEPS-GUIDE.md) (15 minutes).
-
-**Q: How do I start Instana integration?**  
-A: Follow [`docs/ibm-observability/PHASE1-INSTANA-SETUP.md`](ibm-observability/PHASE1-INSTANA-SETUP.md) (2 weeks).
-
-**Q: How do I run the demo?**  
-A: Follow [`docs/guides/LOCAL-DEMO-GUIDE.md`](guides/LOCAL-DEMO-GUIDE.md) (5 minutes).
-
-**Q: Where are the Instana files?**  
-A: Check `instana/` directory and `instana/README.md` for setup.
-
-### Troubleshooting
-
-**Services won't start:**
+### Services Won't Start
 ```bash
 ./scripts/stop-local.sh
 ./scripts/start-local.sh
 tail -f logs/*.log
 ```
 
-**Instana agent issues:**
-```bash
-cd instana
-docker-compose logs -f
-```
-
-**Frontend build errors:**
+### UI Not Loading
 ```bash
 cd frontend-ui
 rm -rf node_modules package-lock.json
@@ -173,37 +211,59 @@ npm install
 npm run dev
 ```
 
+### Instana Agent Issues
+```bash
+cd instana
+docker-compose logs -f
+# Check .env file for correct credentials
+```
+
+### Port Conflicts
+```bash
+# Check what's using ports
+lsof -i :8080 -i :8081 -i :8082 -i :8083 -i :8084 -i :8085 -i :5173
+
+# Kill conflicting processes
+kill -9 <PID>
+```
+
 ---
 
 ## 📚 Additional Resources
 
-### Documentation
-- [Architecture Overview](architecture.md)
-- [Implementation Plan](implementation-plan.md)
-- [Runbook](runbook.md)
-- [UI Implementation Plan](ui-implementation-plan.md)
+### Internal Documentation
+- **Main README** → [`../README.md`](../README.md)
+- **All Guides** → [`guides/README.md`](guides/README.md)
+- **Code Review** → [`code-review/README.md`](code-review/README.md)
+- **IBM Observability** → [`ibm-observability/README.md`](ibm-observability/README.md)
 
 ### External Links
 - [IBM Instana Trial](https://www.instana.com/trial/)
+- [IBM Instana Docs](https://www.ibm.com/docs/en/instana-observability)
 - [IBM Turbonomic](https://www.ibm.com/products/turbonomic)
 - [IBM Concert](https://www.ibm.com/products/concert)
-- [Instana Node.js Docs](https://www.ibm.com/docs/en/instana-observability/current?topic=technologies-monitoring-nodejs)
+- [OpenShift Documentation](https://docs.openshift.com/)
 
 ---
 
-## ✅ Recommended Next Action
+## ✅ Recommended Next Steps
 
-**If you haven't tested the fixes yet:**
-1. Open [`docs/code-review/NEXT-STEPS-GUIDE.md`](code-review/NEXT-STEPS-GUIDE.md)
-2. Follow the 15-minute testing guide
-3. Verify everything works
+### If You Haven't Run the App Yet
+1. Open [`guides/LOCAL-DEMO-GUIDE.md`](guides/LOCAL-DEMO-GUIDE.md)
+2. Follow the 5-minute quick start
+3. Explore the interactive shop
 
-**If fixes are tested and working:**
-1. Open [`docs/ibm-observability/PHASE1-INSTANA-SETUP.md`](ibm-observability/PHASE1-INSTANA-SETUP.md)
+### If You Want to Understand Recent Changes
+1. Open [`code-review/CODE-REVIEW-FIXES.md`](code-review/CODE-REVIEW-FIXES.md)
+2. Review the 12 issues and fixes
+3. Test the changes using [`code-review/NEXT-STEPS-GUIDE.md`](code-review/NEXT-STEPS-GUIDE.md)
+
+### If You're Ready for IBM Observability
+1. Open [`ibm-observability/IBM-OBSERVABILITY-SETUP.md`](ibm-observability/IBM-OBSERVABILITY-SETUP.md)
 2. Sign up for Instana trial
-3. Begin Week 1 setup
+3. Follow the 10-minute setup guide
 
 ---
 
-**Last Updated:** 2026-02-19  
+**Last Updated:** 2026-02-23  
 **Project Status:** Code Review Complete ✅ | Ready for Instana Phase 1 🔄

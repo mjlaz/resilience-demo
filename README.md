@@ -1,25 +1,24 @@
 # Resilience Demo - E-Commerce Microservices
 
-A comprehensive demonstration application showcasing **Instana + Turbonomic + Concert** capabilities on OpenShift through a microservices-based e-commerce platform.
+A comprehensive demonstration application showcasing **IBM Instana + Turbonomic + Concert** capabilities through a microservices-based e-commerce platform.
+
 ## 🚀 Quick Start
 
-**New to this project?** Start here: [`docs/START-HERE.md`](docs/START-HERE.md)
+**New to this project?** → [`docs/START-HERE.md`](docs/START-HERE.md)
 
-**Want to see it in action?** Run the interactive shop: [`docs/guides/LOCAL-DEMO-GUIDE.md`](docs/guides/LOCAL-DEMO-GUIDE.md)
+**Run the interactive shop:** → [`docs/guides/LOCAL-DEMO-GUIDE.md`](docs/guides/LOCAL-DEMO-GUIDE.md)
 
-**Ready for IBM Observability?** Setup & testing: [`IBM-OBSERVABILITY-SETUP.md`](IBM-OBSERVABILITY-SETUP.md) ⭐⭐⭐
+**Setup IBM Observability:** → [`docs/ibm-observability/`](docs/ibm-observability/)
 
-**Looking for specific documentation?** See: [`DOCUMENTATION-INDEX.md`](DOCUMENTATION-INDEX.md)
+**Complete documentation index:** → [`DOCUMENTATION-GUIDE.md`](DOCUMENTATION-GUIDE.md)
 
 ---
 
+## 🎯 What This Demo Shows
 
-## 🎯 Purpose
-
-This demo demonstrates:
-- **Observability** with Instana (distributed tracing, metrics, logs)
-- **Resource Optimization** with Turbonomic (auto-scaling, right-sizing)
-- **Application Management** with Concert (policy-based automation)
+- **Observability** with IBM Instana (distributed tracing, metrics, logs)
+- **Resource Optimization** with IBM Turbonomic (auto-scaling, right-sizing)
+- **Application Management** with IBM Concert (policy-based automation)
 - **Resilience Patterns** (circuit breakers, retries, fault injection)
 - **Kubernetes Best Practices** (health checks, HPA, resource management)
 
@@ -27,19 +26,21 @@ This demo demonstrates:
 
 ```
 ┌─────────────┐
-│  Frontend   │ (Express.js API Gateway)
+│  Frontend   │ (React + Express.js API Gateway)
+│   UI :5173  │
+│  BFF :8080  │
 └──────┬──────┘
        │
        ├──────────────┬──────────────┬──────────────┐
        │              │              │              │
    ┌───▼────┐    ┌───▼────┐    ┌───▼────┐    ┌───▼────┐
    │Catalog │    │  Cart  │    │Payment │    │ Order  │
-   │  Svc   │    │  Svc   │    │  Svc   │    │  Svc   │
+   │ :8084  │    │ :8082  │    │ :8081  │    │ :8083  │
    └────────┘    └────────┘    └────────┘    └────────┘
                                                     
    ┌──────────┐
    │  Batch   │ (CPU Load Generator)
-   │   Svc    │
+   │  :8085   │
    └──────────┘
 ```
 
@@ -47,251 +48,223 @@ This demo demonstrates:
 
 | Service | Purpose | Port | Features |
 |---------|---------|------|----------|
-| **frontend** | Web UI & API Gateway | 8080 | Aggregates all services |
-| **catalog-svc** | Product catalog | 8080 | Product listings |
-| **cart-svc** | Shopping cart | 8080 | Cart management, HPA enabled |
-| **payment-svc** | Payment processing | 8080 | Authorization, fault injection |
-| **order-svc** | Order management | 8080 | Order creation |
-| **batch-svc** | Background jobs | 8080 | CPU load generation |
+| **frontend-ui** | React Shop Interface | 5173 | Interactive e-commerce UI |
+| **frontend** | API Gateway (BFF) | 8080 | Request routing, circuit breakers |
+| **catalog-svc** | Product catalog | 8084 | Product listings, inventory |
+| **cart-svc** | Shopping cart | 8082 | Cart management, HPA enabled |
+| **payment-svc** | Payment processing | 8081 | Authorization, fault injection |
+| **order-svc** | Order management | 8083 | Order creation, tracking |
+| **batch-svc** | Background jobs | 8085 | CPU load generation |
 
-## 🚀 Quick Start (5 minutes)
-
-### Prerequisites
-- OpenShift cluster access
-- `oc` CLI installed
-- Docker installed
-
-### Deploy the Demo
+## ⚡ 5-Minute Local Setup
 
 ```bash
-# 1. Clone repository
-git clone https://github.com/your-org/resilience-demo.git
+# 1. Clone and install
+git clone <your-repo>
 cd resilience-demo
+./scripts/install-all.sh
 
-# 2. Build images
-./scripts/build-all.sh
+# 2. Start all services
+./scripts/start-local.sh
 
-# 3. Deploy to OpenShift
-./scripts/deploy-demo.sh
-
-# 4. Get the URL
-oc get route resilience-demo -n resilience-demo
-```
-
-### Test the Application
-
-```bash
-# Get frontend URL
-FRONTEND_URL=$(oc get route resilience-demo -n resilience-demo -o jsonpath='{.spec.host}')
-
-# View products
-curl http://$FRONTEND_URL/
-
-# Complete a checkout
-curl -X POST http://$FRONTEND_URL/checkout \
-  -H "Content-Type: application/json" \
-  -d '{"cartId":"demo-cart","amount":99.99,"currency":"USD"}'
+# 3. Open the shop
+open http://localhost:5173
 ```
 
 ## 📚 Documentation
 
-### 🎭 For Demo Presenters (START HERE)
-- **[Local Demo Guide](docs/LOCAL-DEMO-GUIDE.md)** ⭐⭐⭐ - **NEW!** Interactive shop with full UI - Best for demos!
-- **[Demo Setup Guide](docs/demo-setup-guide.md)** ⭐ - Quick setup, demo scenarios, and presentation tips
-- **[Testing Guide](docs/testing-guide.md)** - Load testing, chaos testing, and validation
+### 🎯 Start Here
+- **[START-HERE.md](docs/START-HERE.md)** - Main navigation guide for all users
 
-### 🛠️ For Implementers
-- **[Implementation Plan](docs/implementation-plan.md)** - Complete roadmap to production-grade system
-- **[Deployment Guide](docs/deployment-guide.md)** - Detailed deployment instructions
-- **[Architecture](docs/architecture.md)** - System architecture overview
-- **[Runbook](docs/runbook.md)** - Operational procedures
+### 🛍️ For Demo Presenters
+- **[Local Demo Guide](docs/guides/LOCAL-DEMO-GUIDE.md)** ⭐ - Interactive shop with full UI
+- **[Demo Setup Guide](docs/guides/demo-setup-guide.md)** - Presentation tips and scenarios
+- **[Testing Guide](docs/guides/testing-guide.md)** - Load testing and validation
+
+### 🔧 For Developers
+- **[Quick Start Guide](docs/guides/QUICKSTART-ENHANCED.md)** - Fast developer setup
+- **[Deployment Guide](docs/guides/deployment-guide.md)** - Kubernetes deployment
+- **[Implementation Plan](docs/implementation-plan.md)** - Roadmap to production
+
+### 🔍 For IBM Observability
+- **[IBM Observability Overview](docs/ibm-observability/README.md)** - Integration guide
+- **[Instana Setup](docs/ibm-observability/IBM-OBSERVABILITY-SETUP.md)** - Quick Instana setup
+- **[Phase 1: Instana](docs/ibm-observability/PHASE1-INSTANA-SETUP.md)** - Detailed 2-week plan
+- **[Instana Quick Start](instana/README.md)** - Agent setup and configuration
+
+### ✅ Code Review
+- **[Code Review Overview](docs/code-review/README.md)** - Recent fixes and improvements
+- **[All Fixes Documented](docs/code-review/CODE-REVIEW-FIXES.md)** - 12 issues resolved
+- **[Next Steps Guide](docs/code-review/NEXT-STEPS-GUIDE.md)** - Testing checklist
 
 ## 🎭 Quick Demo Scenarios
 
-### Scenario 1: Latency Injection (2 minutes)
+### Scenario 1: Normal Operations (Baseline)
+```bash
+# Start services and open shop
+./scripts/start-local.sh
+open http://localhost:5173
+
+# Browse products, add to cart, checkout
+# Show: Healthy system, low latency, no errors
+```
+
+### Scenario 2: Latency Injection (2 minutes)
 ```bash
 # Inject 2-second latency into payment service
-POD=$(oc get pod -l app=payment-svc -n resilience-demo -o jsonpath='{.items[0].metadata.name}')
-oc exec $POD -n resilience-demo -- curl -X POST http://localhost:8080/api/v1/admin/faults \
+curl -X POST http://localhost:8081/api/v1/admin/faults \
   -H "Content-Type: application/json" \
   -d '{"latencyMs":2000,"errorRatePct":0}'
 
-# Generate traffic and observe impact
-for i in {1..10}; do
-  time curl -X POST http://$FRONTEND_URL/checkout \
-    -H "Content-Type: application/json" \
-    -d '{"cartId":"demo-'$i'","amount":99.99,"currency":"USD"}'
-done
+# Try checkout - observe slow response
+# Show in Instana: Trace waterfall showing 2s delay
 
 # Clear latency
-oc exec $POD -n resilience-demo -- curl -X POST http://localhost:8080/api/v1/admin/faults \
+curl -X POST http://localhost:8081/api/v1/admin/faults \
   -H "Content-Type: application/json" \
   -d '{"latencyMs":0,"errorRatePct":0}'
 ```
 
-**Show in Instana**: Trace waterfall showing 2s delay in payment service
-
-### Scenario 2: Error Injection (2 minutes)
+### Scenario 3: Error Injection (2 minutes)
 ```bash
 # Inject 50% error rate
-oc exec $POD -n resilience-demo -- curl -X POST http://localhost:8080/api/v1/admin/faults \
+curl -X POST http://localhost:8081/api/v1/admin/faults \
   -H "Content-Type: application/json" \
   -d '{"latencyMs":0,"errorRatePct":50}'
 
-# Generate traffic
-for i in {1..20}; do
-  curl -X POST http://$FRONTEND_URL/checkout \
-    -H "Content-Type: application/json" \
-    -d '{"cartId":"demo-'$i'","amount":99.99,"currency":"USD"}'
-done
+# Try multiple checkouts - some will fail
+# Show in Instana: Error rate spike, failed transactions
 
 # Clear errors
-oc exec $POD -n resilience-demo -- curl -X POST http://localhost:8080/api/v1/admin/faults \
+curl -X POST http://localhost:8081/api/v1/admin/faults \
   -H "Content-Type: application/json" \
   -d '{"latencyMs":0,"errorRatePct":0}'
 ```
 
-**Show in Instana**: Error rate spike, failed transactions, error traces
-
-### Scenario 3: CPU Load & Auto-Scaling (3 minutes)
+### Scenario 4: CPU Load & Auto-Scaling (3 minutes)
 ```bash
 # Start CPU-intensive batch job
-BATCH_POD=$(oc get pod -l app=batch-svc -n resilience-demo -o jsonpath='{.items[0].metadata.name}')
-oc exec $BATCH_POD -n resilience-demo -- curl -X POST http://localhost:8080/api/v1/admin/mode \
+curl -X POST http://localhost:8085/api/v1/admin/mode \
   -H "Content-Type: application/json" \
   -d '{"mode":"periodic"}'
 
-# Watch CPU and HPA
-watch oc top pod -n resilience-demo
-watch oc get hpa -n resilience-demo
+# Watch resource usage
+# Show in Turbonomic: CPU spike, optimization recommendations
 
 # Stop batch job
-oc exec $BATCH_POD -n resilience-demo -- curl -X POST http://localhost:8080/api/v1/admin/mode \
+curl -X POST http://localhost:8085/api/v1/admin/mode \
   -H "Content-Type: application/json" \
   -d '{"mode":"idle"}'
 ```
 
-**Show in Turbonomic**: CPU spike detection, resource optimization recommendations
+## 📊 Service URLs
 
-## 🔧 Fault Injection API
+| Service | URL | Health Check |
+|---------|-----|--------------|
+| Shop UI | http://localhost:5173 | - |
+| Dashboard | http://localhost:5173/dashboard | - |
+| Frontend API | http://localhost:8080 | http://localhost:8080/health |
+| Catalog | http://localhost:8084 | http://localhost:8084/health |
+| Cart | http://localhost:8082 | http://localhost:8082/health |
+| Payment | http://localhost:8081 | http://localhost:8081/health |
+| Order | http://localhost:8083 | http://localhost:8083/health |
+| Batch | http://localhost:8085 | http://localhost:8085/health |
 
-### Payment Service
+## 🔧 Common Commands
+
 ```bash
-# Latency (milliseconds)
-curl -X POST http://payment-svc:8080/api/v1/admin/faults \
-  -H "Content-Type: application/json" \
-  -d '{"latencyMs":3000,"errorRatePct":0}'
+# Start all services
+./scripts/start-local.sh
 
-# Errors (percentage)
-curl -X POST http://payment-svc:8080/api/v1/admin/faults \
-  -H "Content-Type: application/json" \
-  -d '{"latencyMs":0,"errorRatePct":75}'
+# Stop all services
+./scripts/stop-local.sh
 
-# Clear faults
-curl -X POST http://payment-svc:8080/api/v1/admin/faults \
-  -H "Content-Type: application/json" \
-  -d '{"latencyMs":0,"errorRatePct":0}'
+# Build all Docker images
+./scripts/build-all.sh
+
+# Deploy to Kubernetes
+./scripts/deploy-demo.sh
+
+# Check service health
+curl http://localhost:8080/health
+curl http://localhost:8084/health
+curl http://localhost:8082/health
+curl http://localhost:8081/health
+curl http://localhost:8083/health
+curl http://localhost:8085/health
 ```
-
-### Batch Service
-```bash
-# Start CPU load
-curl -X POST http://batch-svc:8080/api/v1/admin/mode \
-  -H "Content-Type: application/json" \
-  -d '{"mode":"periodic"}'
-
-# Stop CPU load
-curl -X POST http://batch-svc:8080/api/v1/admin/mode \
-  -H "Content-Type: application/json" \
-  -d '{"mode":"idle"}'
-```
-
-## 📊 What to Show in Each Tool
-
-### Instana
-- ✅ Service map with all microservices
-- ✅ End-to-end trace waterfall
-- ✅ Response time distribution (p50, p95, p99)
-- ✅ Error rate and error traces
-- ✅ Infrastructure metrics (CPU, memory, network)
-
-### Turbonomic
-- ✅ Resource utilization vs. allocation
-- ✅ Right-sizing recommendations
-- ✅ Auto-scaling actions
-- ✅ Cost optimization opportunities
-- ✅ Performance impact analysis
-
-### Concert
-- ✅ Application topology
-- ✅ Policy-based management
-- ✅ SLO compliance
-- ✅ Automated remediation workflows
 
 ## 🧹 Cleanup
 
 ```bash
-# Delete entire demo
-oc delete project resilience-demo
+# Stop all local services
+./scripts/stop-local.sh
 
-# Or reset to clean state
-./scripts/deploy-demo.sh
+# Delete Kubernetes deployment
+oc delete project resilience-demo
+# or
+kubectl delete namespace resilience-demo
+```
+
+## 🆘 Troubleshooting
+
+### Services won't start?
+```bash
+./scripts/stop-local.sh
+./scripts/start-local.sh
+tail -f logs/*.log
+```
+
+### UI not loading?
+```bash
+cd frontend-ui
+rm -rf node_modules package-lock.json
+npm install
+npm run dev
+```
+
+### Port conflicts?
+```bash
+# Check what's using the ports
+lsof -i :8080 -i :8081 -i :8082 -i :8083 -i :8084 -i :8085 -i :5173
+
+# Kill conflicting processes
+kill -9 <PID>
 ```
 
 ## 📋 Project Status
 
-### ✅ Current Features
+### ✅ Completed
 - 6 microservices with REST APIs
+- Interactive React shop UI
 - Kubernetes deployments and services
 - Horizontal Pod Autoscaling (HPA)
 - Fault injection capabilities
-- Basic health checks
-- Trace header propagation
+- Health checks and monitoring
+- IBM Instana integration ready
+- Comprehensive documentation
 
-### 🚧 Planned Enhancements
-See [Implementation Plan](docs/implementation-plan.md) for the complete roadmap:
+### 🚧 In Progress
+- IBM Instana APM setup (Phase 1)
+- IBM Turbonomic integration (Phase 2)
+- IBM Concert AIOps (Phase 3)
+
+### 📅 Planned
 - Circuit breakers and retry logic
-- Structured logging and metrics
 - Database persistence
 - Authentication/Authorization
-- Comprehensive testing
 - CI/CD pipeline
+- Advanced monitoring dashboards
 
-## 🆘 Troubleshooting
-
-### Pods not starting?
-```bash
-oc get pods -n resilience-demo
-oc describe pod <pod-name> -n resilience-demo
-oc logs <pod-name> -n resilience-demo
-```
-
-### Services not responding?
-```bash
-oc get svc -n resilience-demo
-oc get endpoints -n resilience-demo
-oc port-forward svc/frontend 8080:80 -n resilience-demo
-```
-
-### Need to reset?
-```bash
-# Clear all faults
-for pod in $(oc get pods -l app=payment-svc -n resilience-demo -o name); do
-  oc exec $pod -n resilience-demo -- curl -X POST http://localhost:8080/api/v1/admin/faults \
-    -H "Content-Type: application/json" \
-    -d '{"latencyMs":0,"errorRatePct":0}'
-done
-
-# Restart all services
-oc rollout restart deployment -n resilience-demo
-```
+See [`docs/implementation-plan.md`](docs/implementation-plan.md) for complete roadmap.
 
 ## 📖 Additional Resources
 
-- [Instana Documentation](https://www.ibm.com/docs/en/instana-observability)
-- [Turbonomic Documentation](https://www.ibm.com/docs/en/tarm)
-- [Concert Documentation](https://www.ibm.com/docs/en/concert)
+- [IBM Instana Documentation](https://www.ibm.com/docs/en/instana-observability)
+- [IBM Turbonomic Documentation](https://www.ibm.com/docs/en/tarm)
+- [IBM Concert Documentation](https://www.ibm.com/docs/en/concert)
 - [OpenShift Documentation](https://docs.openshift.com/)
+- [Kubernetes Documentation](https://kubernetes.io/docs/)
 
 ## 🤝 Contributing
 
@@ -303,4 +276,4 @@ MIT License
 
 ---
 
-**Ready to demo?** Start with the [Demo Setup Guide](docs/demo-setup-guide.md)! 🚀
+**Ready to start?** → [`docs/START-HERE.md`](docs/START-HERE.md) 🚀

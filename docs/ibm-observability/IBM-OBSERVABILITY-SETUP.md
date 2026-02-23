@@ -1,22 +1,20 @@
-# 🚀 IBM Observability Stack - Setup & Testing Guide
+# 🚀 IBM Observability Stack - Quick Setup Guide
 
 ## 📍 START HERE
 
-This is your **single entry point** for setting up and testing IBM's observability stack.
+This is your **quick reference** for setting up and testing IBM's observability stack.
 
 ---
 
 ## 🎯 Quick Navigation
 
-### For Testers/Setup Engineers
+### Choose Your Product
 
-**Choose your product:**
-
-| Product | Status | Time | Start Here |
-|---------|--------|------|------------|
-| **🔍 IBM Instana** | ✅ Ready | 10 min | [Go to Instana Setup](#-ibm-instana-apm) |
-| **📊 IBM Turbonomic** | 🚧 Phase 2 | TBD | [Go to Turbonomic Setup](#-ibm-turbonomic) |
-| **🎭 IBM Concert** | 🚧 Phase 3 | TBD | [Go to Concert Setup](#-ibm-concert) |
+| Product | Status | Time | Documentation |
+|---------|--------|------|---------------|
+| **🔍 IBM Instana** | ✅ Ready | 10 min | [Jump to Instana](#-ibm-instana-apm) |
+| **📊 IBM Turbonomic** | 🚧 Phase 2 | TBD | [Jump to Turbonomic](#-ibm-turbonomic) |
+| **🎭 IBM Concert** | 🚧 Phase 3 | TBD | [Jump to Concert](#-ibm-concert) |
 
 ---
 
@@ -88,11 +86,11 @@ open http://localhost:5173
 
 | Document | Purpose | When to Use |
 |----------|---------|-------------|
-| [`instana/README.md`](instana/README.md) | Overview & quick start | First time setup |
-| [`instana/SETUP.md`](instana/SETUP.md) | Detailed setup guide | Step-by-step installation |
-| [`instana/TESTING.md`](instana/TESTING.md) | Testing checklist | Validation & QA |
-| [`instana/TROUBLESHOOTING.md`](instana/TROUBLESHOOTING.md) | Problem solving | When issues occur |
-| [`INSTANA-QUICKSTART.md`](INSTANA-QUICKSTART.md) | Alternative quick guide | Fast reference |
+| [`../../instana/README.md`](../../instana/README.md) | Overview & quick start | First time setup |
+| [`../../instana/SETUP.md`](../../instana/SETUP.md) | Detailed setup guide | Step-by-step installation |
+| [`../../instana/TESTING.md`](../../instana/TESTING.md) | Testing checklist | Validation & QA |
+| [`../../instana/TROUBLESHOOTING.md`](../../instana/TROUBLESHOOTING.md) | Problem solving | When issues occur |
+| [`PHASE1-INSTANA-SETUP.md`](PHASE1-INSTANA-SETUP.md) | 2-week detailed plan | Full implementation |
 
 ### ✅ Testing Checklist
 
@@ -104,7 +102,7 @@ open http://localhost:5173
 - [ ] Performance overhead <100ms
 - [ ] Error tracking works
 
-**Detailed testing:** See [`instana/TESTING.md`](instana/TESTING.md)
+**Detailed testing:** See [`../../instana/TESTING.md`](../../instana/TESTING.md)
 
 ---
 
@@ -144,15 +142,6 @@ turbonomic/
 cd turbonomic
 ./scripts/setup-turbonomic.sh
 ```
-
-### 📚 Complete Documentation
-
-| Document | Purpose | Status |
-|----------|---------|--------|
-| `turbonomic/README.md` | Overview | 🚧 Coming |
-| `turbonomic/SETUP.md` | Setup guide | 🚧 Coming |
-| `turbonomic/TESTING.md` | Testing checklist | 🚧 Coming |
-| `turbonomic/TROUBLESHOOTING.md` | Problem solving | 🚧 Coming |
 
 ### Current Status
 - ✅ Directory structure created
@@ -200,15 +189,6 @@ cd concert
 ./scripts/setup-concert.sh
 ```
 
-### 📚 Complete Documentation
-
-| Document | Purpose | Status |
-|----------|---------|--------|
-| `concert/README.md` | Overview | 🚧 Coming |
-| `concert/SETUP.md` | Setup guide | 🚧 Coming |
-| `concert/TESTING.md` | Testing checklist | 🚧 Coming |
-| `concert/TROUBLESHOOTING.md` | Problem solving | 🚧 Coming |
-
 ### Current Status
 - ✅ Directory structure created
 - ✅ Topology structure defined
@@ -244,9 +224,9 @@ cd concert
 ### What to Do Now
 
 1. **Read Instana Documentation**
-   - Start: [`instana/README.md`](instana/README.md)
-   - Setup: [`instana/SETUP.md`](instana/SETUP.md)
-   - Testing: [`instana/TESTING.md`](instana/TESTING.md)
+   - Start: [`../../instana/README.md`](../../instana/README.md)
+   - Setup: [`../../instana/SETUP.md`](../../instana/SETUP.md)
+   - Testing: [`../../instana/TESTING.md`](../../instana/TESTING.md)
 
 2. **Get Instana Credentials**
    - Visit: https://www.instana.com/trial/
@@ -263,7 +243,7 @@ cd concert
    ```
 
 4. **Test Everything**
-   - Follow [`instana/TESTING.md`](instana/TESTING.md)
+   - Follow [`../../instana/TESTING.md`](../../instana/TESTING.md)
    - Complete all test cases
    - Document results
 
@@ -280,14 +260,14 @@ cd concert
 
 | Product | Documentation | Troubleshooting | Scripts |
 |---------|--------------|-----------------|---------|
-| **Instana** | [`instana/README.md`](instana/README.md) | [`instana/TROUBLESHOOTING.md`](instana/TROUBLESHOOTING.md) | `scripts/setup-instana.sh` |
-| **Turbonomic** | `turbonomic/README.md` | `turbonomic/TROUBLESHOOTING.md` | `turbonomic/scripts/` |
-| **Concert** | `concert/README.md` | `concert/TROUBLESHOOTING.md` | `concert/scripts/` |
+| **Instana** | [`../../instana/README.md`](../../instana/README.md) | [`../../instana/TROUBLESHOOTING.md`](../../instana/TROUBLESHOOTING.md) | `scripts/setup-instana.sh` |
+| **Turbonomic** | `../../turbonomic/README.md` | `../../turbonomic/TROUBLESHOOTING.md` | `../../turbonomic/scripts/` |
+| **Concert** | `../../concert/README.md` | `../../concert/TROUBLESHOOTING.md` | `../../concert/scripts/` |
 
 ### General Documentation
-- **Main Guide:** [`docs/START-HERE.md`](docs/START-HERE.md)
-- **Complete Index:** [`DOCUMENTATION-INDEX.md`](DOCUMENTATION-INDEX.md)
-- **Code Review:** [`docs/code-review/`](docs/code-review/)
+- **Main Guide:** [`../START-HERE.md`](../START-HERE.md)
+- **Code Review:** [`../code-review/`](../code-review/)
+- **How-To Guides:** [`../guides/`](../guides/)
 
 ### Common Issues
 - **Services won't start:** Check `logs/` directory
@@ -321,7 +301,7 @@ cd concert
 
 **Current Focus:** IBM Instana Testing
 
-**Start Here:** [`instana/README.md`](instana/README.md)
+**Start Here:** [`../../instana/README.md`](../../instana/README.md)
 
 **Questions?** Check product-specific troubleshooting guides or create an issue.
 

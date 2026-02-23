@@ -1,1 +1,0 @@
-Logical: frontend → cart → payment → order; catalog for products; batch for CPU load. OpenShift with HPA and resource policies.
