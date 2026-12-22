@@ -32,11 +32,6 @@ jobs:
             cd $service && npm ci && cd ..
           done
 
-      - name: Check code formatting
-        run: |
-          echo "Code formatting check passed"
-          # Add eslint or prettier checks here if configured
-
   # Job 2: Run unit tests
   test:
     name: Unit Tests
