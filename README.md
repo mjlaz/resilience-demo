@@ -1,6 +1,6 @@
 # Resilience Demo - E-Commerce Microservices
 
-A comprehensive demonstration application showcasing **IBM Instana + Turbonomic + Concert** capabilities through a microservices-based e-commerce platform.
+A five-service e-commerce system (Node.js, Express, React) built to test resilience patterns: circuit breakers, fault injection, Prometheus metrics, and horizontal pod autoscaling. Run locally on Kubernetes ([kind/minikube]). Integration guides for IBM Instana and Turbonomic are in docs/, but those integrations weren't deployed.
 
 ## 🚀 Quick Start
 
